@@ -17,6 +17,21 @@ CMakeUserPresets.json
 /out
 /out/
 out
+/cmake-build-debug-visual-studio
+cmake-build-debug-visual-studio
+cmake-build-debug-visual-studio/
+/cmake-build-debug-visual-studio/
+/cmake-build-debug
+cmake-build-debug
+cmake-build-debug/
+/cmake-build-debug/
+/.idea
+.idea
+.idea/
+/.build
+.build/
+.build/
+/.build/
 
 # CLion
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
