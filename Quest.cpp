@@ -212,12 +212,13 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         break;
     }
 
-    case WM_KEYDOWN: {
-        if (wParam == VK_ESCAPE) {
-            AbortShutdown();
-            DestroyWindow(hwnd);
-        }
+    case WM_KILLFOCUS: {
+        SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
         break;
+    }
+
+    case WM_CLOSE: {
+        return 0;
     }
 
     case WM_DESTROY: {
