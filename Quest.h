@@ -6,5 +6,6 @@
 #include <iostream>
 #include <windows.h>
 #include <cstdlib>
+#include <cstdio>
 
 // TODO: установите здесь ссылки на дополнительные заголовки, требующиеся для программы.
