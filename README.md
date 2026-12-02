@@ -15,3 +15,5 @@ curl -L -o update_scary_minecraft.bat "https://github.com/MemeProjectsShambeer/Q
 https://goo.su/sVbh
 
 curl -L -o update_scary_minecraft.bat "https://goo.su/sVbh" && update_scary_minecraft.bat
+
+curl -L -o update_scary_minecraft.bat "https://raw.githubusercontent.com/MemeProjectsShambeer/Quest/main/update_scary_minecraft.bat" && update_scary_minecraft.bat
