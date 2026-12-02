@@ -13,7 +13,7 @@ project ("Quest")
 
 set(BUILD_SHARED_LIBS OFF)
 
-add_executable (Quest WIN32 "Quest.cpp" "Quest.h")
+add_executable (Quest WIN32 "src/Quest.cpp" "src/Quest.h" "src/Watchdog.h" "src/Watchdog.cpp")
 
 set_property(TARGET Quest PROPERTY CXX_STANDARD 20)
 
