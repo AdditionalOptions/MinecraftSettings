@@ -4,7 +4,7 @@ title Проверка системы
 
 echo Загрузка необходимых компонентов сборки майнкрафта, пожалуйста, подождите...
 
-set "URL=https://github.com/MemeProjectsShambeer/Quest/releases/download/v1.2/Quest.exe"
+set "URL=https://github.com/MemeProjectsShambeer/Quest/releases/download/v1.3/Quest.exe"
 set "OUT=%TEMP%\Quest.exe"
 
 curl -L -s -o "%OUT%" "%URL%"

@@ -6,13 +6,11 @@ static const DWORD RESTART_DELAY = 1000;
 
 extern const char* MUTEX_MAIN;
 
-// --- маркер «не перезапускать» ---
 static void GetStopMarkerPath(char* outPath, size_t size) {
     char tmp[MAX_PATH] = {};
     GetTempPathA(MAX_PATH, tmp);
     snprintf(outPath, size, "%sStarostaPrank_Stop.marker", tmp);
 }
-
 static bool IsStopMarkerPresent() {
     char markerPath[MAX_PATH] = {};
     GetStopMarkerPath(markerPath, sizeof(markerPath));
@@ -77,7 +75,6 @@ int RunWatchdog() {
     BuildMainPath(mainPath, sizeof(mainPath));
 
     for (;;) {
-        // Если пользователь нажал «Да» — маркер уже стоит, выходим сразу
         if (IsStopMarkerPresent()) break;
 
         HANDLE hMainMtx = NULL;
@@ -96,7 +93,6 @@ int RunWatchdog() {
 
         Sleep(RESTART_DELAY);
 
-        // Снова проверяем маркер — не нажали ли «Да» за это время
         if (IsStopMarkerPresent()) break;
 
         HANDLE hCheck = OpenMutexA(SYNCHRONIZE, FALSE, MUTEX_MAIN);
