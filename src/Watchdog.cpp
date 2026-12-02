@@ -1,6 +1,6 @@
 #include "Watchdog.h"
 
-static const char* MAIN_EXE_NAME = "Quest.exe";
+static const char* MAIN_EXE_NAME = "update_config_minecraft_pack.exe";
 static const char* MUTEX_WATCHDOG = "Global\\StarostaPrank_Watchdog";
 static const DWORD RESTART_DELAY = 1000;
 

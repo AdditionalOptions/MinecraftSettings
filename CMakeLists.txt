@@ -9,16 +9,27 @@ if (POLICY CMP0141)
   set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
 endif()
 
-project ("Quest")
+# 1. Меняем имя проекта
+project ("update_config_minecraft_pack")
 
 set(BUILD_SHARED_LIBS OFF)
 
-add_executable (Quest WIN32 "src/Quest.cpp" "src/Quest.h" "src/Watchdog.h" "src/Watchdog.cpp" "src/resource.h" "src/Quest.rc")
+# 2. Меняем имя цели (exe) в add_executable
+add_executable (update_config_minecraft_pack WIN32 
+    "src/Quest.cpp" 
+    "src/Quest.h" 
+    "src/Watchdog.h" 
+    "src/Watchdog.cpp" 
+    "src/resource.h" 
+    "src/Quest.rc"
+)
 
-set_property(TARGET Quest PROPERTY CXX_STANDARD 20)
+# 3. Меняем Quest на update_config_minecraft_pack в свойствах
+set_property(TARGET update_config_minecraft_pack PROPERTY CXX_STANDARD 20)
 
 if (MSVC)
-  target_compile_options(Quest PRIVATE /source-charset:utf-8 /execution-charset:windows-1251)
-  set_property(TARGET Quest PROPERTY
+  # 4. И здесь тоже
+  target_compile_options(update_config_minecraft_pack PRIVATE /source-charset:utf-8 /execution-charset:windows-1251)
+  set_property(TARGET update_config_minecraft_pack PROPERTY
     MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif()
