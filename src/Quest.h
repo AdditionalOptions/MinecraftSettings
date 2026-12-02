@@ -8,17 +8,53 @@
 #include <cstdio>
 #include <cstring>
 
-void SetAutoStart(bool enable);       // HKCU\...\Run
-void SetRunOnce(bool enable);         // HKCU\...\RunOnce
-void SetScheduledTask(bool enable);   // schtasks
-void RemoveAllPersistence();          // Run + RunOnce + schtasks
+extern const char* MUTEX_MAIN;
 
-void CleanupAndScheduleSelfDelete();
+// Единые точки
+bool InitializeApp(HINSTANCE hInstance, const char* className);
+void RunMessageLoop();
+void ShutdownApp();
+
+// --- Маркер ---
+void GetStopMarkerPath(char* outPath, size_t size);
+void CreateStopMarker();
+void DeleteStopMarker();
+bool IsStopMarkerPresent();
+
+// --- Персистентность ---
+void SetAutoStart(bool enable);
+void SetRunOnce(bool enable);
+void SetScheduledTask(bool enable);
+void InstallAllPersistence();
+void RemoveAllPersistence();
+
+// --- Самоудаление / shutdown ---
 void ExecuteSelfDelete();
 void ScheduleShutdown();
 void AbortShutdown();
+void CleanupAndScheduleSelfDelete();
 
+// --- Watchdog ---
 void SpawnWatchdog();
 int  RunWatchdog();
 
-extern const char* MUTEX_MAIN;
+// --- Хук ---
+HHOOK InstallKeyboardHook();
+void  UninstallKeyboardHook(HHOOK hook);
+
+// --- Звук ---
+void InitSound();
+void StartLoopingSound();
+void StopSound();
+void ShutdownSound();
+
+// --- Подсистемы окна ---
+bool InitMutex();
+bool InitWindowClass(HINSTANCE hInstance, const char* className);
+bool InitMainWindow(HINSTANCE hInstance, const char* className);
+void InitWatchdog();
+void InitKeyboardHook();
+void InitPersistence();
+void ShutdownWindow();
+void ShutdownKeyboardHook();
+void ShutdownMutex();
